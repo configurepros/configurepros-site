@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Case Studies — ConfigurePros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1929;--navy-mid:#132438;--navy-light:#1C3452;--gold:#C9A84C;--gold-light:#E8C96A;--gold-dim:#8A6E2F;--cream:#F5F0E8;--text-body:#CBD5E1;--text-muted:#64748B;--border:rgba(201,168,76,.18);--border-strong:rgba(201,168,76,.4);--radius-sm:4px;--radius:8px;--radius-lg:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text-body);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',serif;color:var(--cream);line-height:1.25}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.5rem,3vw,2.3rem)}h3{font-size:1.3rem}
+p{color:var(--text-body)}.gold{color:var(--gold)}.muted{color:var(--text-muted)}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}.section{padding:96px 0}.section-sm{padding:64px 0}
+.section-label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,25,41,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
+.logo{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:500}
+.nav-links{display:flex;gap:24px;align-items:center}.nav-links a{color:var(--text-body);text-decoration:none;font-size:.875rem;transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.btn-nav{background:var(--gold);color:var(--navy);font-size:.875rem;font-weight:600;padding:8px 20px;border-radius:4px;text-decoration:none}
+.btn-primary{background:var(--gold);color:var(--navy);font-weight:600;font-size:.95rem;padding:14px 32px;border-radius:4px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;display:inline-block}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-ghost{background:transparent;color:var(--cream);font-size:.95rem;padding:14px 32px;border-radius:4px;text-decoration:none;border:1px solid rgba(245,240,232,.25);cursor:pointer;transition:all .2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}.fade-up.visible{opacity:1;transform:translateY(0)}
+.page-hero{padding:140px 0 72px;border-bottom:1px solid var(--border)}
+/* CASE STUDY */
+.case-study{display:grid;grid-template-columns:1fr 2fr;gap:64px;padding:72px 0;border-bottom:1px solid var(--border)}
+.case-study:last-child{border-bottom:none}
+.case-sidebar{}
+.case-tag{font-size:.7rem;background:rgba(201,168,76,.08);color:var(--gold-dim);border:1px solid rgba(201,168,76,.2);padding:3px 10px;border-radius:2px;display:inline-block;margin-bottom:16px}
+.case-sidebar h3{font-size:1.3rem;margin-bottom:16px}
+.case-result-grid{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.case-result{border-left:2px solid var(--gold);padding-left:16px}
+.case-result-num{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--gold);line-height:1}
+.case-result-label{font-size:.8rem;color:var(--text-muted);margin-top:2px}
+.case-body h4{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;margin:24px 0 10px}
+.case-body h4:first-child{margin-top:0}
+.case-body p{font-size:.95rem;margin-bottom:12px}
+.case-body blockquote{border-left:2px solid var(--gold);padding-left:20px;margin:24px 0;font-style:italic;color:var(--cream);font-size:1rem}
+.case-body blockquote cite{display:block;font-style:normal;font-size:.8rem;color:var(--text-muted);margin-top:8px}
+/* TESTIMONIALS WALL */
+.testimonials-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:56px}
+.t-card{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px}
+.t-stars{color:var(--gold);font-size:1rem;margin-bottom:12px}
+.t-text{font-size:.9rem;color:var(--cream);line-height:1.7;font-style:italic;margin-bottom:20px}
+.t-author{display:flex;align-items:center;gap:12px}
+.t-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.75rem;flex-shrink:0}
+.t-name{font-size:.875rem;font-weight:600;color:var(--cream)}
+.t-role{font-size:.75rem;color:var(--text-muted)}
+footer{background:var(--navy);padding:56px 0 24px;border-top:1px solid var(--border)}
+.footer-inner{max-width:1140px;margin:0 auto;padding:0 24px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:.85rem;color:var(--text-muted);max-width:260px;margin-top:12px}
+.footer-col h4{font-size:.7rem;color:var(--cream);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.footer-col a{display:block;font-size:.85rem;color:var(--text-muted);text-decoration:none;margin-bottom:10px;transition:color .2s}.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.8rem;color:var(--text-muted)}
+@media(max-width:900px){.nav-links{display:none}.case-study{grid-template-columns:1fr;gap:32px}.footer-top{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:600px){.section{padding:64px 0}.footer-top{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="nav-inner">
+  <a href="index.html" class="logo"><div class="logo-mark">CP</div>ConfigurePros</a>
+  <div class="nav-links">
+    <a href="about.html">About</a><a href="services.html">Services</a><a href="process.html">How It Works</a>
+    <a href="pricing.html">Pricing</a><a href="case-studies.html" class="active">Case Studies</a>
+    <a href="blog/index.html">Blog</a><a href="contact.html">Contact</a>
+    <a href="sales.html" class="btn-nav">Get Assessment</a>
+  </div>
+</div></nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-label">Case studies &amp; testimonials</span>
+    <h1>Real companies.<br><em style="color:var(--gold);font-style:italic">Real results.</em></h1>
+    <p style="font-size:1.05rem;max-width:600px;margin-top:20px">Every client engagement is different. These are a few of the challenges we've helped companies navigate — from initial denial to successful coverage, and from annual renewal panic to year-round confidence.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="case-study fade-up">
+      <div class="case-sidebar">
+        <span class="case-tag">Logistics</span>
+        <h3>Regional freight company secures $3M policy after two carrier denials</h3>
+        <div class="case-result-grid">
+          <div class="case-result"><div class="case-result-num">$3M</div><div class="case-result-label">Coverage secured (up from $0)</div></div>
+          <div class="case-result"><div class="case-result-num">38 days</div><div class="case-result-label">From kickoff to policy binding</div></div>
+          <div class="case-result"><div class="case-result-num">$41K</div><div class="case-result-label">Annual premium (below market for coverage level)</div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <h4>The situation</h4>
+        <p>A regional freight company with 85 employees had been denied cyber coverage by two carriers in the same calendar year. Their broker couldn't explain exactly why — the application came back with generic language citing "insufficient security controls" — but the company needed coverage to maintain contracts with two major shippers who required it by policy.</p>
+        <h4>The challenge</h4>
+        <p>When our assessment began, we found four specific issues driving the denials: no documented patch management process, remote desktop protocol exposed on three servers, MFA not enforced on email, and an incident response plan that was a single undated page with three bullet points. None of these were unfixable. All of them were being flagged by the carrier's underwriting criteria.</p>
+        <h4>What we did</h4>
+        <p>We enrolled the company on the Shield plan. Over five weeks, we closed the RDP exposure and documented the remediation, implemented MFA on Office 365, built a patch management policy with a verifiable cadence, and replaced their IR placeholder with a full 40-page plan including scenario playbooks. Simultaneously, we built their documentation package and co-authored the application with specific narratives that addressed each prior denial criterion directly.</p>
+        <h4>The result</h4>
+        <blockquote>
+          We'd been turned down twice and our broker was running out of ideas. ConfigurePros came in, told us exactly what was wrong, fixed it, and then walked us through the application line by line. Thirty-eight days after we started, we had a $3 million policy. Our broker said it was the best-prepared submission they'd seen from a company our size.
+          <cite>— Marcus R., CEO</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="case-study fade-up">
+      <div class="case-sidebar">
+        <span class="case-tag">Healthcare Tech</span>
+        <h3>Healthcare startup cuts premium by 34% at renewal with documented controls</h3>
+        <div class="case-result-grid">
+          <div class="case-result"><div class="case-result-num">34%</div><div class="case-result-label">Premium reduction at renewal</div></div>
+          <div class="case-result"><div class="case-result-num">$31K</div><div class="case-result-label">Saved annually on premium</div></div>
+          <div class="case-result"><div class="case-result-num">24 days</div><div class="case-result-label">To initial compliance baseline</div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <h4>The situation</h4>
+        <p>A 40-person healthcare technology startup had purchased cyber insurance the prior year at a premium their CFO described as "painful but manageable." At renewal, the carrier proposed a 22% increase — a $21,000 jump — citing the general hardening of the market. The CFO reached out to us three months before renewal, asking if there was anything they could do.</p>
+        <h4>The challenge</h4>
+        <p>The company had real security controls in place — they'd invested in EDR, SSO, and a solid backup architecture. The problem was that none of it was documented in a way the underwriter could credit. They were paying rates based on what the carrier could verify, not what they'd actually built.</p>
+        <h4>What we did</h4>
+        <p>Over a focused four-week engagement, we built a comprehensive evidence package documenting their existing controls, wrote narratives for every significant investment they'd made, and created a security program summary their broker could attach directly to the renewal application. We also identified two additional controls — a formal vendor risk management process and quarterly access reviews — that we implemented and documented in time for the renewal submission.</p>
+        <h4>The result</h4>
+        <blockquote>
+          We'd done the work. We just hadn't proven it. ConfigurePros helped us translate what we'd built into something the underwriter could actually evaluate — and the result was a 34% reduction from what they were proposing. We save more every year than what the Shield plan costs us.
+          <cite>— Sandra K., CFO</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="case-study fade-up">
+      <div class="case-sidebar">
+        <span class="case-tag">Financial Services</span>
+        <h3>Financial firm achieves SOC 2 alignment and NIST CSF mapping ahead of enterprise client audit</h3>
+        <div class="case-result-grid">
+          <div class="case-result"><div class="case-result-num">SOC 2</div><div class="case-result-label">Type I readiness achieved</div></div>
+          <div class="case-result"><div class="case-result-num">NIST CSF</div><div class="case-result-label">Full framework alignment documented</div></div>
+          <div class="case-result"><div class="case-result-num">$5M</div><div class="case-result-label">Enterprise contract retained</div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <h4>The situation</h4>
+        <p>A 120-person financial services firm received a vendor security questionnaire from one of their largest enterprise clients — a questionnaire that required SOC 2 Type I readiness and full NIST CSF documentation. They had 60 days. They had neither.</p>
+        <h4>The challenge</h4>
+        <p>The client relationship represented $5M in annual revenue. Losing it wasn't an option. But building a compliance program that satisfied enterprise scrutiny in 60 days while keeping the lights on for a company without a dedicated compliance team — that required structure, speed, and expert guidance they didn't have internally.</p>
+        <h4>What we did</h4>
+        <p>We enrolled the company on the Fortress plan with an accelerated onboarding timeline. We ran concurrent workstreams: vulnerability remediation, policy build-out, SOC 2 control mapping, and NIST CSF gap analysis. Our dedicated advisor ran weekly syncs with the CTO and a point person on the client's procurement team to ensure alignment throughout. We delivered a complete compliance documentation package, a control evidence library, and a security posture summary in 52 days — eight days ahead of deadline.</p>
+        <h4>The result</h4>
+        <blockquote>
+          We had 60 days to build something that would normally take six months. ConfigurePros made it possible. The documentation they produced passed our client's security review on first submission — no follow-up questions, no remediation required. We kept the contract and we now have a compliance program we're genuinely proud of.
+          <cite>— David T., IT Director</cite>
+        </blockquote>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS WALL -->
+<section class="section" style="background:var(--navy-mid);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <span class="section-label">Client voices</span>
+    <h2>What our clients <span class="gold">actually say</span></h2>
+    <div class="testimonials-wall">
+      <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">The monthly reports are exactly what our board wants to see. Clear, visual, and tied directly to our insurance posture. Our executive team actually looks forward to them.</p><div class="t-author"><div class="t-avatar">AL</div><div><div class="t-name">Amanda L.</div><div class="t-role">COO, Professional Services Firm</div></div></div></div>
+      <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">I was skeptical that a subscription service could replace a dedicated compliance consultant. I was wrong. The quality of the documentation is better than what we paid a consultant $40,000 to produce last year.</p><div class="t-author"><div class="t-avatar">JM</div><div><div class="t-name">James M.</div><div class="t-role">CEO, SaaS Company — 65 employees</div></div></div></div>
+      <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">We had a ransomware incident six months after onboarding with ConfigurePros. Our incident response plan was tested for real — and it worked. The claim was processed without issues because our controls were documented.</p><div class="t-author"><div class="t-avatar">RB</div><div><div class="t-name">Rachel B.</div><div class="t-role">IT Manager, Manufacturing Co.</div></div></div></div>
+      <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">Priya walked us through our renewal application line by line. She knew what our carrier was looking for because she'd been on that side of the table. That expertise is genuinely irreplaceable.</p><div class="t-author"><div class="t-avatar">TC</div><div><div class="t-name">Tom C.</div><div class="t-role">CFO, Healthcare Provider</div></div></div></div>
+      <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">Our team dreaded compliance work. ConfigurePros took it almost entirely off our plate. I spend maybe one hour a month reviewing what they send us, and that's it. The peace of mind alone is worth the subscription.</p><div class="t-author"><div class="t-avatar">MW</div><div><div class="t-name">Michael W.</div><div class="t-role">CTO, EdTech Startup</div></div></div></div>
+      <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">We shopped three compliance firms before choosing ConfigurePros. The others were either too expensive for what we needed, or too generic to be useful. ConfigurePros was the only one that actually understood the cyber insurance angle.</p><div class="t-author"><div class="t-avatar">KP</div><div><div class="t-name">Karen P.</div><div class="t-role">Operations Director, Retail Chain</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" style="text-align:center">
+  <div class="container">
+    <h2>Ready to write your own<br><span class="gold">success story?</span></h2>
+    <p style="max-width:460px;margin:16px auto 40px">Start with a free compliance gap assessment. We'll tell you exactly where you stand and what it will take to get to coverage.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html" class="btn-primary">Get Free Assessment</a>
+      <a href="pricing.html" class="btn-ghost">View Pricing</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-inner">
+  <div class="footer-top">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:1.1rem"><div class="logo-mark">CP</div>ConfigurePros</a><p>Cyber insurance compliance readiness for businesses that can't afford to be denied.</p></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">Vulnerability Scanning</a><a href="services.html">Guided Remediation</a><a href="services.html">Compliance Docs</a><a href="services.html">IR Planning</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="process.html">How It Works</a><a href="case-studies.html">Case Studies</a><a href="blog/index.html">Blog</a></div>
+    <div class="footer-col"><h4>Get Started</h4><a href="pricing.html">Pricing</a><a href="sales.html">Why ConfigurePros</a><a href="contact.html">Contact</a><a href="mailto:hello@configurepros.com">hello@configurepros.com</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 ConfigurePros. All rights reserved.</p><p>A ConfigurePlus company</p></div>
+</div></footer>
+<script>const obs=new IntersectionObserver(e=>e.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:.1});document.querySelectorAll('.fade-up').forEach(e=>obs.observe(e));</script>
+</body></html>

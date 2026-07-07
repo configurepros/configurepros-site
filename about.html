@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About — ConfigurePros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1929;--navy-mid:#132438;--navy-light:#1C3452;--gold:#C9A84C;--gold-light:#E8C96A;--gold-dim:#8A6E2F;--cream:#F5F0E8;--cream-dim:#D4CCBB;--text-body:#CBD5E1;--text-muted:#64748B;--border:rgba(201,168,76,.18);--border-strong:rgba(201,168,76,.4);--success:#1D9E75;--radius-sm:4px;--radius:8px;--radius-lg:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text-body);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',serif;color:var(--cream);line-height:1.25}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.6rem,3.5vw,2.5rem)}h3{font-size:1.2rem}
+p{color:var(--text-body)}.gold{color:var(--gold)}.muted{color:var(--text-muted)}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}.section{padding:96px 0}.section-sm{padding:64px 0}
+.section-label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,25,41,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
+.logo{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:500}
+.nav-links{display:flex;gap:24px;align-items:center}.nav-links a{color:var(--text-body);text-decoration:none;font-size:.875rem;transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.btn-nav{background:var(--gold);color:var(--navy);font-size:.875rem;font-weight:600;padding:8px 20px;border-radius:4px;text-decoration:none}
+.btn-primary{background:var(--gold);color:var(--navy);font-weight:600;font-size:.95rem;padding:14px 32px;border-radius:4px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;display:inline-block}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-ghost{background:transparent;color:var(--cream);font-size:.95rem;padding:14px 32px;border-radius:4px;text-decoration:none;border:1px solid rgba(245,240,232,.25);cursor:pointer;transition:all .2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}.fade-up.visible{opacity:1;transform:translateY(0)}
+.page-hero{padding:140px 0 72px;border-bottom:1px solid var(--border)}
+.page-hero p{font-size:1.1rem;max-width:620px;margin-top:20px}
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px}
+.value-card{border-left:2px solid var(--gold);padding-left:24px}
+.value-card h3{font-size:1rem;margin-bottom:8px}
+.value-card p{font-size:.875rem;color:var(--text-muted)}
+/* STORY */
+.story-block{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.story-text h2{margin-bottom:24px}
+.story-text p{margin-bottom:16px;font-size:.95rem}
+.story-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.story-stat{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.story-stat-num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--gold);line-height:1}
+.story-stat-label{font-size:.8rem;color:var(--text-muted);margin-top:6px}
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;margin-top:56px}
+.team-card{text-align:center}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:var(--navy-light);border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--gold);margin:0 auto 16px}
+.team-name{font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:4px}
+.team-title{font-size:.8rem;color:var(--gold-dim);margin-bottom:8px}
+.team-bio{font-size:.85rem;color:var(--text-muted)}
+/* PARENT */
+.parent-block{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.parent-block h3{font-size:1.4rem;margin-bottom:16px}
+.parent-block p{font-size:.95rem;margin-bottom:12px}
+footer{background:var(--navy);padding:56px 0 24px;border-top:1px solid var(--border)}
+.footer-inner{max-width:1140px;margin:0 auto;padding:0 24px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:.85rem;color:var(--text-muted);max-width:260px;margin-top:12px}
+.footer-col h4{font-size:.7rem;color:var(--cream);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.footer-col a{display:block;font-size:.85rem;color:var(--text-muted);text-decoration:none;margin-bottom:10px;transition:color .2s}.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.8rem;color:var(--text-muted)}
+@media(max-width:900px){.nav-links{display:none}.story-block{grid-template-columns:1fr}.parent-block{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:600px){.section{padding:64px 0}.footer-top{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="nav-inner">
+  <a href="../index.html" class="logo"><div class="logo-mark">CP</div>ConfigurePros</a>
+  <div class="nav-links">
+    <a href="about.html" class="active">About</a><a href="services.html">Services</a><a href="process.html">How It Works</a>
+    <a href="pricing.html">Pricing</a><a href="case-studies.html">Case Studies</a>
+    <a href="blog/index.html">Blog</a><a href="contact.html">Contact</a>
+    <a href="sales.html" class="btn-nav">Get Assessment</a>
+  </div>
+</div></nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-label">About ConfigurePros</span>
+    <h1>We built this firm because<br><em style="color:var(--gold);font-style:italic">good companies</em> were getting denied.</h1>
+    <p>ConfigurePros was founded on a simple conviction: the gap between a company's actual security posture and what their insurer requires is closable — if you have the right expertise and a proven process. We exist to close that gap.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <div class="container">
+    <div class="story-block">
+      <div class="story-text fade-up">
+        <span class="section-label">Our story</span>
+        <h2>Born from a problem we saw every day</h2>
+        <p>Our founders spent years inside enterprise security and compliance — watching the cyber insurance market harden in real time. Carriers were raising premiums, tightening requirements, and denying claims from companies that had bought policies in good faith but couldn't prove they met the controls those policies assumed.</p>
+        <p>The mid-market was getting hit hardest. Too large to be invisible, too small to have dedicated compliance staff, these companies were caught in a painful gap: they needed cyber insurance, but couldn't get it without spending months and hundreds of thousands of dollars on consultants to build the documentation carriers required.</p>
+        <p>ConfigurePros was designed to change that. We productized the compliance readiness process — scanning, remediation, documentation, and ongoing monitoring — into a subscription that any business could afford and any team could maintain.</p>
+      </div>
+      <div class="story-stat-grid fade-up">
+        <div class="story-stat"><div class="story-stat-num">200+</div><div class="story-stat-label">Companies helped to coverage</div></div>
+        <div class="story-stat"><div class="story-stat-num">$180M+</div><div class="story-stat-label">In cyber coverage secured for clients</div></div>
+        <div class="story-stat"><div class="story-stat-num">97%</div><div class="story-stat-label">Client renewal rate</div></div>
+        <div class="story-stat"><div class="story-stat-num">28 days</div><div class="story-stat-label">Average time to coverage-ready</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" style="background:var(--navy-mid);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <span class="section-label">What we believe</span>
+    <h2>Principles that drive every engagement</h2>
+    <div class="values-grid">
+      <div class="value-card fade-up"><h3>Specificity over generality</h3><p>Generic compliance advice produces generic results. We build documentation and remediation plans calibrated to your insurer, your industry, and your actual environment.</p></div>
+      <div class="value-card fade-up"><h3>Proof over claims</h3><p>Your insurer doesn't take your word for it. Neither do we. Every control we help you implement is verified and documented in a way that survives scrutiny.</p></div>
+      <div class="value-card fade-up"><h3>Continuous over episodic</h3><p>Compliance is a state, not a project. A security posture that satisfies your insurer today can drift in 90 days. Our monitoring makes sure it doesn't.</p></div>
+      <div class="value-card fade-up"><h3>Accessible expertise</h3><p>Enterprise-grade compliance knowledge shouldn't require an enterprise budget. We built our service model so a 20-person company gets the same quality of guidance as a 200-person one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Our team</span>
+    <h2>Security and compliance experts,<br><span class="gold">not generalists</span></h2>
+    <p style="max-width:580px;margin-top:16px">Every person at ConfigurePros has worked inside the cyber insurance, security, or compliance field — not just studied it. We speak your insurer's language because we've worked with carriers directly.</p>
+    <div class="team-grid">
+      <div class="team-card fade-up"><div class="team-avatar">JA</div><div class="team-name">James Aldrich</div><div class="team-title">Co-Founder & CEO</div><p class="team-bio">Former CISO at a regional bank. 15 years leading security programs through SOC 2, PCI, and multiple carrier audits.</p></div>
+      <div class="team-card fade-up"><div class="team-avatar">PN</div><div class="team-name">Priya Nair</div><div class="team-title">Co-Founder & Head of Compliance</div><p class="team-bio">Former cyber underwriter at two major carriers. She knows exactly what adjusters look for — because she used to be one.</p></div>
+      <div class="team-card fade-up"><div class="team-avatar">TW</div><div class="team-name">Tyler Walsh</div><div class="team-title">Director of Vulnerability Services</div><p class="team-bio">10 years in penetration testing and vulnerability management. Holds OSCP and CISSP certifications.</p></div>
+      <div class="team-card fade-up"><div class="team-avatar">LO</div><div class="team-name">Lisa Okonkwo</div><div class="team-title">Client Success Lead</div><p class="team-bio">Former compliance manager at a 150-person healthcare tech firm. She's been the client — and brings that perspective to every engagement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARENT CO -->
+<section class="section-sm">
+  <div class="container">
+    <div class="parent-block fade-up">
+      <div>
+        <span class="section-label">Our parent company</span>
+        <h3>Part of the ConfigurePlus family</h3>
+        <p>ConfigurePros operates as a specialized division of ConfigurePlus, a managed services and technology firm serving businesses across the United States.</p>
+        <p>The ConfigurePlus platform provides the technical infrastructure and tooling that powers our continuous scanning, remediation tracking, and evidence management — giving ConfigurePros clients enterprise-grade capabilities at SMB-friendly price points.</p>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px">Meet the team</a>
+      </div>
+      <div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px">
+          <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:16px">ConfigurePlus</div>
+          <p style="font-size:.875rem;margin-bottom:20px">Managed IT &amp; security services since 2018</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:10px;font-size:.875rem"><span style="color:var(--gold)">→</span> <span>Managed security services (MSS)</span></div>
+            <div style="display:flex;gap:10px;font-size:.875rem"><span style="color:var(--gold)">→</span> <span>IT infrastructure management</span></div>
+            <div style="display:flex;gap:10px;font-size:.875rem"><span style="color:var(--gold)">→</span> <span>Cloud migration and optimization</span></div>
+            <div style="display:flex;gap:10px;font-size:.875rem"><span style="color:var(--gold)">→</span> <span>ConfigurePros compliance division</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm" style="background:var(--navy-light);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center">
+  <div class="container">
+    <h2>Ready to work with us?</h2>
+    <p style="max-width:480px;margin:16px auto 40px">Start with a free compliance gap assessment. No obligation, no pressure — just a clear picture of where you stand.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html" class="btn-primary">Get Free Assessment</a>
+      <a href="sales.html" class="btn-ghost">Read Our Full Story</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-inner">
+  <div class="footer-top">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:1.1rem"><div class="logo-mark">CP</div>ConfigurePros</a><p>Cyber insurance compliance readiness for businesses that can't afford to be denied.</p></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">Vulnerability Scanning</a><a href="services.html">Guided Remediation</a><a href="services.html">Compliance Docs</a><a href="services.html">IR Planning</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="process.html">How It Works</a><a href="case-studies.html">Case Studies</a><a href="blog/index.html">Blog</a></div>
+    <div class="footer-col"><h4>Get Started</h4><a href="pricing.html">Pricing</a><a href="sales.html">Why ConfigurePros</a><a href="contact.html">Contact</a><a href="mailto:hello@configurepros.com">hello@configurepros.com</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 ConfigurePros. All rights reserved.</p><p>A ConfigurePlus company</p></div>
+</div></footer>
+<script>const obs=new IntersectionObserver(e=>e.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:.1});document.querySelectorAll('.fade-up').forEach(e=>obs.observe(e));</script>
+</body></html>

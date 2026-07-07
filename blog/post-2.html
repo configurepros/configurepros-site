@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MFA Alone Won't Save You: What Insurers Check Beyond the Basics — ConfigurePros Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1929;--navy-mid:#132438;--navy-light:#1C3452;--gold:#C9A84C;--gold-light:#E8C96A;--gold-dim:#8A6E2F;--cream:#F5F0E8;--text-body:#CBD5E1;--text-muted:#64748B;--border:rgba(201,168,76,.18);--border-strong:rgba(201,168,76,.4);--radius:8px;--radius-lg:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text-body);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',serif;color:var(--cream);line-height:1.25}
+h1{font-size:clamp(1.8rem,4vw,2.8rem)}h2{font-size:1.6rem}
+h3{font-size:1.05rem;font-family:'Inter',sans-serif;font-weight:600;color:var(--cream)}
+p{color:var(--text-body)}.gold{color:var(--gold)}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,25,41,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
+.logo{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:500}
+.nav-links{display:flex;gap:24px;align-items:center}.nav-links a{color:var(--text-body);text-decoration:none;font-size:.875rem;transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.btn-nav{background:var(--gold);color:var(--navy);font-size:.875rem;font-weight:600;padding:8px 20px;border-radius:4px;text-decoration:none}
+.tag{font-size:.7rem;background:rgba(201,168,76,.08);color:var(--gold-dim);border:1px solid rgba(201,168,76,.2);padding:3px 10px;border-radius:2px;display:inline-block}
+.post-header{padding:140px 0 56px;border-bottom:1px solid var(--border)}
+.post-meta{display:flex;gap:16px;align-items:center;margin-bottom:24px;font-size:.85rem;color:var(--text-muted)}
+.post-content{max-width:720px;margin:0 auto;padding:64px 24px}
+.post-content h2{margin:48px 0 20px}
+.post-content h3{margin:32px 0 14px}
+.post-content p{margin-bottom:20px;font-size:1rem;line-height:1.85}
+.post-content ul{margin:16px 0 20px 20px;display:flex;flex-direction:column;gap:8px}
+.post-content li{font-size:.95rem;line-height:1.7}
+.post-content blockquote{border-left:3px solid var(--gold);padding:16px 24px;margin:32px 0;background:rgba(201,168,76,.04);border-radius:0 var(--radius) var(--radius) 0}
+.post-content blockquote p{font-style:italic;color:var(--cream);margin-bottom:0}
+.callout{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin:32px 0}
+.callout-label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px}
+.callout ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.callout ul li{font-size:.9rem;display:flex;gap:8px}.callout ul li::before{content:'→';color:var(--gold);flex-shrink:0}
+.tier-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.tier-box{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px}
+.tier-box-label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px}
+.tier-box ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.tier-box ul li{font-size:.875rem;display:flex;gap:8px;color:var(--text-body)}
+.tier-box ul li::before{content:'✓';color:var(--gold);flex-shrink:0}
+.post-cta{background:var(--navy-mid);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:40px;text-align:center;margin:56px 0}
+.post-cta h3{font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:12px}
+.post-cta p{margin-bottom:24px;font-size:.95rem}
+.btn-primary{background:var(--gold);color:var(--navy);font-weight:600;font-size:.9rem;padding:12px 28px;border-radius:4px;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--gold-light)}
+.related{background:var(--navy-mid);border-top:1px solid var(--border);padding:56px 0}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-top:32px}
+.related-card{background:var(--navy);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-decoration:none;display:block;transition:border-color .2s}
+.related-card:hover{border-color:var(--border-strong)}
+.related-card-meta{font-size:.75rem;color:var(--text-muted);margin-bottom:8px}
+.related-card h4{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--cream);line-height:1.4;margin-bottom:8px}
+.related-card p{font-size:.8rem;color:var(--text-muted)}
+footer{background:var(--navy);padding:56px 0 24px;border-top:1px solid var(--border)}
+.footer-inner{max-width:1140px;margin:0 auto;padding:0 24px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:.85rem;color:var(--text-muted);max-width:260px;margin-top:12px}
+.footer-col h4{font-size:.7rem;color:var(--cream);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.footer-col a{display:block;font-size:.85rem;color:var(--text-muted);text-decoration:none;margin-bottom:10px;transition:color .2s}.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.8rem;color:var(--text-muted)}
+@media(max-width:900px){.nav-links{display:none}.tier-compare{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}.post-content{padding:40px 20px}}
+</style></head><body>
+<nav><div class="nav-inner">
+  <a href="../index.html" class="logo"><div class="logo-mark">CP</div>ConfigurePros</a>
+  <div class="nav-links"><a href="../about.html">About</a><a href="../services.html">Services</a><a href="../process.html">How It Works</a><a href="../pricing.html">Pricing</a><a href="../case-studies.html">Case Studies</a><a href="index.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../sales.html" class="btn-nav">Get Assessment</a></div>
+</div></nav>
+<div class="post-header"><div class="container">
+  <a href="index.html" style="font-size:.85rem;color:var(--text-muted);text-decoration:none">← Back to blog</a>
+  <div class="post-meta" style="margin-top:24px"><span>May 2026</span><span class="tag">Controls</span><span>7 min read</span></div>
+  <h1 style="max-width:760px">MFA Alone Won't Save You: What Insurers Check Beyond the Basics</h1>
+</div></div>
+<div class="post-content">
+<p>Multi-factor authentication has become the security control everyone talks about — and for good reason. It blocks the vast majority of credential-based attacks. But if you walked into a cyber insurance underwriting conversation today and said "we have MFA," you'd be describing table stakes, not a differentiator.</p>
+<p>Carriers have moved well beyond the basics. The controls that actually determine whether you get covered — and at what price — go significantly deeper than MFA on email. This article covers what underwriters are really looking for in 2026 and what the gap between "we have the basics" and "we have a documented, verifiable security program" actually costs you in premium dollars.</p>
+
+<h2>Why MFA is necessary but not sufficient</h2>
+<p>The hardening of the cyber insurance market has forced carriers to distinguish between companies with genuine security programs and companies with a handful of point controls. MFA on email is now so universally expected that its absence is disqualifying — but its presence no longer earns you credit. It's the price of admission, not the winning ticket.</p>
+<p>What separates applicants who receive favorable terms from those who receive higher premiums or partial coverage is the depth and documentation of their control environment across six additional dimensions: access control architecture, network segmentation, endpoint visibility, vendor risk management, backup resilience, and incident response readiness.</p>
+
+<h2>The six controls that move the needle</h2>
+
+<h3>1. Privileged access management (PAM)</h3>
+<p>Attackers who compromise a standard user account can often move laterally to administrative systems within hours. Carriers know this, which is why they increasingly ask about privileged access management — not just whether you have admin accounts, but whether those accounts are controlled, logged, and require just-in-time elevation rather than standing access.</p>
+<p>Specific questions you'll see: Do administrative accounts use separate credentials from day-to-day accounts? Are privileged sessions recorded or logged? Do you use a PAM tool to govern access to administrative systems? Is there a formal process for provisioning and de-provisioning admin access?</p>
+
+<h3>2. Network segmentation</h3>
+<p>A flat network — where every device can communicate with every other device — is a ransomware attacker's dream. If they compromise one endpoint, they have a clear path to everything else. Carriers have started asking specifically about network segmentation: whether your finance systems are isolated from your general office network, whether your servers are on a separate VLAN, whether your OT/IoT devices are segmented from IT systems.</p>
+<p>You don't need a complex microsegmentation architecture to satisfy underwriters. What they want to see is documented, intentional segmentation that limits lateral movement — and evidence that it's been reviewed in the last 12 months.</p>
+
+<h3>3. Email security beyond spam filtering</h3>
+<p>Business email compromise (BEC) is one of the most expensive cyber insurance claim categories. Carriers have responded by asking detailed questions about email security controls: Are you using DMARC, DKIM, and SPF to prevent email spoofing? Do you have anti-phishing controls that analyze links and attachments? Do you have a policy for verifying wire transfer requests received by email? Are executives' email accounts protected with phishing-resistant MFA (not just SMS-based)?</p>
+<p>Most companies have some email security in place. What's usually missing is the DMARC enforcement policy (many organizations have it in monitoring mode but never enforced it), the documented wire transfer verification process, and the use of phishing-resistant rather than SMS-based MFA for executives.</p>
+
+<h3>4. Third-party and vendor risk management</h3>
+<p>The SolarWinds and Kaseya incidents drove home the point that your security posture is only as good as your least-secure vendor with privileged access to your systems. Carriers now routinely ask about vendor risk management programs: Do you inventory vendors with system access? Do you require security questionnaires from critical vendors? Do you review vendor access rights annually? Do you have contractual security requirements in your vendor agreements?</p>
+<p>Many SMBs have never formally assessed any vendor's security. The good news is that a lightweight vendor risk program — a spreadsheet of vendors with system access, annual questionnaires for the top ten, and contractual security language in future agreements — satisfies most carriers at the SMB tier. What you can't do is answer "yes, we have a vendor risk management program" with no evidence to support it.</p>
+
+<h3>5. Immutable and tested backups</h3>
+<p>The backup question has evolved from "do you have backups" to a multi-part assessment of backup architecture. The key differentiator that carriers look for is immutability — the ability to prevent ransomware (or an attacker with administrative access) from encrypting or deleting your backups along with your primary data.</p>
+<p>Immutable backups can be implemented through cloud storage with object lock, tape with air-gap, or dedicated backup appliances with immutability features. What they cannot be is backups stored on the same domain as your primary systems, accessible via the same credentials, with the same administrative access.</p>
+<p>Beyond immutability, carriers want documented evidence of restore testing — specifically, that you've actually restored data from backup in the last 90 days, confirmed its integrity, and recorded the outcome. The test record is the key artifact. Without it, "we test our backups" is an unverifiable claim.</p>
+
+<h3>6. Security awareness training — with records</h3>
+<p>Phishing is the initial access vector for the majority of cyber incidents. Carriers have responded by asking about security awareness training programs: Is training provided at least annually? Is it documented who completed it and when? Is phishing simulation testing conducted? Are users who fail phishing simulations provided with additional training?</p>
+<p>The critical word is "documented." Training that happens but isn't recorded in a completion log is, from an underwriting perspective, training that didn't happen. Most carriers want to see training completion records for the last 12 months, evidence of at least one phishing simulation, and a documented process for handling employees who repeatedly fail phishing tests.</p>
+
+<div class="callout">
+  <div class="callout-label">The premium impact of going deeper</div>
+  <ul>
+    <li>MFA on email only: underwriter prices for high credential risk</li>
+    <li>MFA + EDR: baseline acceptable, minimal differentiation</li>
+    <li>Add PAM, segmentation, immutable backups: 15–25% premium reduction typical</li>
+    <li>Full program with documentation and tested IR plan: 30–45% below undocumented baseline</li>
+  </ul>
+</div>
+
+<h2>The documentation question no one asks until it's too late</h2>
+<p>Every control above comes with a documentation corollary. It's not enough to have privileged access management — you need a PAM policy, an access review record, and a provisioning log. It's not enough to segment your network — you need network architecture documentation, a firewall rule review, and a segmentation rationale.</p>
+
+<blockquote><p>The premium you pay reflects the risk your underwriter believes you represent. Without documentation, that belief defaults to "unknown" — and unknown gets priced as high risk.</p></blockquote>
+
+<p>This is the leverage point most companies miss. They invest in security controls but not in evidence of those controls. The investment in controls doesn't translate into premium savings because the underwriter can't verify what's been built. Building the documentation takes a fraction of the time and cost of building the controls themselves — and it's the piece that actually affects what you pay.</p>
+
+<div class="post-cta">
+  <h3>Find out which controls your insurer is missing</h3>
+  <p>A free compliance gap assessment identifies exactly which of these controls you have, which you need to document, and which gaps — if any — need to be closed before your next application or renewal.</p>
+  <a href="../contact.html" class="btn-primary">Get your free assessment</a>
+</div>
+</div>
+<div class="related"><div class="container">
+  <div style="font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px">Related articles</div>
+  <div class="related-grid">
+    <a href="post-1.html" class="related-card"><div class="related-card-meta">June 2026 · Insurance</div><h4>Why 73% of SMBs Get Denied Cyber Insurance</h4><p>The documentation gap that's costing good companies coverage.</p></a>
+    <a href="post-3.html" class="related-card"><div class="related-card-meta">May 2026 · NIST</div><h4>NIST CSF 2.0 and Cyber Insurance</h4><p>What changed and what it means for your coverage.</p></a>
+    <a href="post-5.html" class="related-card"><div class="related-card-meta">April 2026 · Compliance</div><h4>The SMB Compliance Stack</h4><p>Which frameworks actually matter for cyber insurance.</p></a>
+  </div>
+</div></div>
+<footer><div class="footer-inner">
+  <div class="footer-top">
+    <div class="footer-brand"><a href="../index.html" class="logo" style="font-size:1.1rem"><div class="logo-mark">CP</div>ConfigurePros</a><p>Cyber insurance compliance readiness for businesses that can't afford to be denied.</p></div>
+    <div class="footer-col"><h4>Services</h4><a href="../services.html">Vulnerability Scanning</a><a href="../services.html">Guided Remediation</a><a href="../services.html">Compliance Docs</a><a href="../services.html">IR Planning</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="../about.html">About Us</a><a href="../process.html">How It Works</a><a href="../case-studies.html">Case Studies</a><a href="index.html">Blog</a></div>
+    <div class="footer-col"><h4>Get Started</h4><a href="../pricing.html">Pricing</a><a href="../sales.html">Why ConfigurePros</a><a href="../contact.html">Contact</a><a href="mailto:hello@configurepros.com">hello@configurepros.com</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 ConfigurePros. All rights reserved.</p><p>A ConfigurePlus company</p></div>
+</div></footer>
+</body></html>
