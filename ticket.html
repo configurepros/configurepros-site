@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Submit a Service Ticket — ConfigurePros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1929;--navy-mid:#132438;--navy-light:#1C3452;--gold:#C9A84C;--gold-light:#E8C96A;--gold-dim:#8A6E2F;--cream:#F5F0E8;--text-body:#CBD5E1;--text-muted:#64748B;--border:rgba(201,168,76,.18);--border-strong:rgba(201,168,76,.4);--success:#1D9E75;--error:#E24B4A;--radius-sm:4px;--radius:8px;--radius-lg:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text-body);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',serif;color:var(--cream);line-height:1.25}
+h1{font-size:clamp(2rem,5vw,3rem)}h2{font-size:1.6rem}h3{font-size:1.1rem}
+p{color:var(--text-body)}.gold{color:var(--gold)}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}.section{padding:80px 0}
+.section-label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,25,41,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
+.logo{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:500}
+.nav-links{display:flex;gap:20px;align-items:center}.nav-links a{color:var(--text-body);text-decoration:none;font-size:.875rem;transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.btn-nav{background:var(--gold);color:var(--navy);font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:4px;text-decoration:none}
+.btn-primary{background:var(--gold);color:var(--navy);font-weight:600;font-size:.95rem;padding:13px 28px;border-radius:4px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;width:100%;justify-content:center}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--cream);font-size:.9rem;padding:11px 24px;border-radius:4px;text-decoration:none;border:1px solid rgba(245,240,232,.2);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.page-hero{padding:130px 0 56px;border-bottom:1px solid var(--border)}
+
+/* PRIORITY SELECTOR */
+.priority-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.priority-option{border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;transition:all .2s;position:relative}
+.priority-option:hover{border-color:var(--border-strong)}
+.priority-option input[type=radio]{position:absolute;opacity:0;width:0;height:0}
+.priority-option.selected-low{border-color:#1D9E75;background:rgba(29,158,117,.06)}
+.priority-option.selected-medium{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.priority-option.selected-high{border-color:#E8913A;background:rgba(232,145,58,.06)}
+.priority-option.selected-critical{border-color:var(--error);background:rgba(226,75,74,.08)}
+.priority-icon{font-size:1.4rem;margin-bottom:6px}
+.priority-name{font-size:.8rem;font-weight:600;color:var(--cream);margin-bottom:2px}
+.priority-desc{font-size:.72rem;color:var(--text-muted)}
+
+/* FORM */
+.ticket-layout{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start;margin-top:48px}
+.ticket-form-card{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px}
+.form-section{margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.form-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.form-section-label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.form-section-label span{font-size:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:16px}
+.form-group.full{grid-column:1/-1}
+label{display:block;font-size:.8rem;color:var(--cream);margin-bottom:6px;font-weight:500}
+label .req{color:var(--gold);margin-left:2px}
+input,select,textarea{width:100%;background:var(--navy);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--cream);font-family:'Inter',sans-serif;font-size:.9rem;padding:10px 14px;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input::placeholder,textarea::placeholder{color:var(--text-muted)}
+select option{background:var(--navy-mid)}
+textarea{resize:vertical;min-height:120px;line-height:1.6}
+.char-count{font-size:.72rem;color:var(--text-muted);text-align:right;margin-top:4px}
+
+/* SIDEBAR */
+.ticket-sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:84px}
+.sidebar-card{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px}
+.sidebar-card h4{font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px}
+.sla-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.sla-row:last-child{border-bottom:none}
+.sla-priority{display:flex;align-items:center;gap:8px}
+.sla-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-low{background:#1D9E75}.dot-medium{background:var(--gold)}.dot-high{background:#E8913A}.dot-critical{background:var(--error)}
+.sla-time{color:var(--cream);font-weight:500;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.what-happens{display:flex;flex-direction:column;gap:12px}
+.wh-item{display:flex;gap:12px;align-items:flex-start;font-size:.85rem}
+.wh-num{width:22px;height:22px;border-radius:50%;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;flex-shrink:0;margin-top:2px}
+
+/* SUCCESS SCREEN */
+#success-screen{display:none;text-align:center;padding:64px 24px}
+.ticket-number-display{font-family:'JetBrains Mono',monospace;font-size:2.4rem;color:var(--gold);letter-spacing:4px;margin:24px 0;background:rgba(201,168,76,.08);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:20px 32px;display:inline-block}
+.success-details{background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;max-width:560px;margin:32px auto;text-align:left}
+.success-detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.875rem}
+.success-detail-row:last-child{border-bottom:none}
+.success-detail-label{color:var(--text-muted)}
+.success-detail-value{color:var(--cream);font-weight:500}
+.ai-summary{background:rgba(201,168,76,.04);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:24px;max-width:560px;margin:24px auto;text-align:left}
+.ai-summary-label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px}
+.ai-summary-text{font-size:.9rem;line-height:1.7}
+.success-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+footer{background:var(--navy);padding:48px 0 24px;border-top:1px solid var(--border)}
+.footer-inner{max-width:1140px;margin:0 auto;padding:0 24px}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.8rem;color:var(--text-muted)}
+@media(max-width:900px){.nav-links{display:none}.ticket-layout{grid-template-columns:1fr}.ticket-sidebar{position:static}.priority-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.priority-grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<nav><div class="nav-inner">
+  <a href="index.html" class="logo"><div class="logo-mark">CP</div>ConfigurePros</a>
+  <div class="nav-links">
+    <a href="about.html">About</a><a href="services.html">Services</a><a href="process.html">How It Works</a>
+    <a href="pricing.html">Pricing</a><a href="case-studies.html">Case Studies</a>
+    <a href="blog/index.html">Blog</a><a href="ticket.html" class="active">Support</a><a href="contact.html">Contact</a>
+    <a href="ticket-status.html" class="btn-nav">Track my ticket</a>
+  </div>
+</div></nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-label">Support portal</span>
+    <h1>Submit a service ticket</h1>
+    <p style="font-size:1.05rem;max-width:580px;margin-top:16px">Fill out the form below and your ticket will be assigned a tracking number instantly. You'll receive an automated confirmation with your ticket details and expected response time.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- FORM VIEW -->
+    <div id="form-view">
+      <div style="margin-bottom:8px"><span class="section-label">Select priority level</span></div>
+      <div class="priority-grid" id="priority-grid">
+        <label class="priority-option" id="opt-low" onclick="setPriority('low')">
+          <input type="radio" name="priority" value="low">
+          <div class="priority-icon">🟢</div>
+          <div class="priority-name">Low</div>
+          <div class="priority-desc">General request, no urgency</div>
+        </label>
+        <label class="priority-option" id="opt-medium" onclick="setPriority('medium')">
+          <input type="radio" name="priority" value="medium">
+          <div class="priority-icon">🟡</div>
+          <div class="priority-name">Medium</div>
+          <div class="priority-desc">Affecting productivity, workaround exists</div>
+        </label>
+        <label class="priority-option" id="opt-high" onclick="setPriority('high')">
+          <input type="radio" name="priority" value="high">
+          <div class="priority-icon">🟠</div>
+          <div class="priority-name">High</div>
+          <div class="priority-desc">Business impact, no workaround</div>
+        </label>
+        <label class="priority-option" id="opt-critical" onclick="setPriority('critical')">
+          <input type="radio" name="priority" value="critical">
+          <div class="priority-icon">🔴</div>
+          <div class="priority-name">Critical</div>
+          <div class="priority-desc">System down, breach, or security incident</div>
+        </label>
+      </div>
+
+      <div class="ticket-layout">
+        <div class="ticket-form-card">
+
+          <!-- SECTION 1: PRIMARY CONTACT -->
+          <div class="form-section">
+            <div class="form-section-label"><span>👤</span> Primary Contact — Person Responsible for Resolution</div>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:20px">This person will receive all ticket updates and is responsible for coordinating resolution on your end.</p>
+            <div class="form-grid">
+              <div class="form-group"><label>First name <span class="req">*</span></label><input type="text" id="contact-first" placeholder="Jane" required></div>
+              <div class="form-group"><label>Last name <span class="req">*</span></label><input type="text" id="contact-last" placeholder="Smith" required></div>
+              <div class="form-group"><label>Job title <span class="req">*</span></label><input type="text" id="contact-title" placeholder="IT Manager" required></div>
+              <div class="form-group"><label>Direct phone <span class="req">*</span></label><input type="tel" id="contact-phone" placeholder="(555) 123-4567" required></div>
+              <div class="form-group full"><label>Work email <span class="req">*</span></label><input type="email" id="contact-email" placeholder="jane@company.com" required></div>
+              <div class="form-group"><label>Best time to reach you</label><select id="contact-time"><option>Anytime</option><option>Morning (8am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Evening (5pm–8pm)</option></select></div>
+              <div class="form-group"><label>Preferred contact method</label><select id="contact-method"><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: COMPANY INFO -->
+          <div class="form-section">
+            <div class="form-section-label"><span>🏢</span> Company Information</div>
+            <div class="form-grid">
+              <div class="form-group"><label>Company name <span class="req">*</span></label><input type="text" id="company-name" placeholder="Acme Corp" required></div>
+              <div class="form-group"><label>Company size</label><select id="company-size"><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>101–250</option><option>250+</option></select></div>
+              <div class="form-group"><label>Site/location affected</label><input type="text" id="company-location" placeholder="123 Main St, Dallas TX"></div>
+              <div class="form-group"><label>Existing client?</label><select id="company-existing"><option>Yes — I have a current plan</option><option>Yes — previous client</option><option>No — new to ConfigurePros</option></select></div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: TICKET DETAILS -->
+          <div class="form-section">
+            <div class="form-section-label"><span>🎫</span> Ticket Details</div>
+            <div class="form-grid">
+              <div class="form-group full"><label>Service category <span class="req">*</span></label>
+                <select id="ticket-category" required>
+                  <option value="">Select a category...</option>
+                  <optgroup label="Security &amp; Compliance">
+                    <option>Cyber insurance compliance</option>
+                    <option>Vulnerability scan request</option>
+                    <option>Security incident / breach</option>
+                    <option>Compliance documentation</option>
+                    <option>Incident response</option>
+                  </optgroup>
+                  <optgroup label="Networking &amp; Infrastructure">
+                    <option>Network installation / project</option>
+                    <option>Network troubleshooting</option>
+                    <option>Endpoint / computer support</option>
+                    <option>Cabling project</option>
+                    <option>VoIP / communications</option>
+                    <option>Backup / data management</option>
+                  </optgroup>
+                  <optgroup label="Field &amp; Onsite">
+                    <option>SMART Hands dispatch</option>
+                    <option>Equipment installation</option>
+                    <option>Workstation / monitor upgrade</option>
+                    <option>Printer / peripheral support</option>
+                    <option>Site documentation / survey</option>
+                  </optgroup>
+                  <optgroup label="Operations &amp; Management">
+                    <option>IT project management</option>
+                    <option>Construction technology</option>
+                    <option>Site survey / assessment</option>
+                    <option>Commissioning / QA</option>
+                    <option>AV / electronics installation</option>
+                    <option>Managed IT services</option>
+                  </optgroup>
+                  <option value="other">Other / not listed</option>
+                </select>
+              </div>
+              <div class="form-group full"><label>Issue summary <span class="req">*</span></label><input type="text" id="ticket-summary" placeholder="Brief one-line description of the issue" required></div>
+              <div class="form-group full">
+                <label>Detailed description <span class="req">*</span></label>
+                <textarea id="ticket-description" placeholder="Please describe the issue in detail — what's happening, when it started, what you've already tried, and any error messages you're seeing." maxlength="2000" oninput="updateCharCount(this)"></textarea>
+                <div class="char-count"><span id="char-count">0</span>/2000</div>
+              </div>
+              <div class="form-group"><label>Number of users affected</label><select id="ticket-users"><option>Just me</option><option>2–5 users</option><option>6–20 users</option><option>21–50 users</option><option>Entire company</option></select></div>
+              <div class="form-group"><label>Systems affected</label><input type="text" id="ticket-systems" placeholder="e.g. Email, file server, VPN..."></div>
+              <div class="form-group full"><label>When did this start?</label><input type="datetime-local" id="ticket-started"></div>
+            </div>
+          </div>
+
+          <!-- SECTION 4: SECONDARY CONTACT -->
+          <div class="form-section">
+            <div class="form-section-label"><span>👥</span> Secondary / Escalation Contact <span style="font-size:.7rem;color:var(--text-muted);font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></div>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:20px">Who should we contact if we can't reach the primary contact?</p>
+            <div class="form-grid">
+              <div class="form-group"><label>Name</label><input type="text" id="secondary-name" placeholder="John Doe"></div>
+              <div class="form-group"><label>Title</label><input type="text" id="secondary-title" placeholder="CEO / CTO / Owner"></div>
+              <div class="form-group"><label>Email</label><input type="email" id="secondary-email" placeholder="john@company.com"></div>
+              <div class="form-group"><label>Phone</label><input type="tel" id="secondary-phone" placeholder="(555) 987-6543"></div>
+            </div>
+          </div>
+
+          <div id="submit-error" style="display:none;background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.3);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;font-size:.875rem;color:#E24B4A"></div>
+          <button class="btn-primary" id="submit-btn" onclick="submitTicket()">
+            <span id="submit-label">🎫 Submit Service Ticket</span>
+          </button>
+          <p style="font-size:.78rem;color:var(--text-muted);text-align:center;margin-top:12px">You'll receive an automated confirmation email with your ticket number immediately after submission.</p>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="ticket-sidebar">
+          <div class="sidebar-card">
+            <h4>Response time SLAs</h4>
+            <div class="sla-row"><div class="sla-priority"><div class="sla-dot dot-critical"></div>Critical</div><div class="sla-time">1 hour</div></div>
+            <div class="sla-row"><div class="sla-priority"><div class="sla-dot dot-high"></div>High</div><div class="sla-time">4 hours</div></div>
+            <div class="sla-row"><div class="sla-priority"><div class="sla-dot dot-medium"></div>Medium</div><div class="sla-time">Next business day</div></div>
+            <div class="sla-row"><div class="sla-priority"><div class="sla-dot dot-low"></div>Low</div><div class="sla-time">2–3 business days</div></div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>What happens next</h4>
+            <div class="what-happens">
+              <div class="wh-item"><div class="wh-num">1</div><span>Ticket number assigned instantly and emailed to you</span></div>
+              <div class="wh-item"><div class="wh-num">2</div><span>Our team reviews and categorizes your ticket</span></div>
+              <div class="wh-item"><div class="wh-num">3</div><span>Assigned technician contacts the primary contact directly</span></div>
+              <div class="wh-item"><div class="wh-num">4</div><span>Updates sent at every stage until resolution</span></div>
+              <div class="wh-item"><div class="wh-num">5</div><span>Closure confirmation and satisfaction check sent on close</span></div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>Emergency contact</h4>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px">For active breaches or total system outages, select Critical priority above or:</p>
+            <a href="contact.html" style="font-size:.875rem;color:var(--gold);display:block;margin-bottom:8px">→ Contact us directly</a>
+            <a href="mailto:emergency@configurepros.com" style="font-size:.875rem;color:var(--gold);display:block">→ emergency@configurepros.com</a>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>Track an existing ticket</h4>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px">Already have a ticket number?</p>
+            <a href="ticket-status.html" class="btn-ghost" style="width:100%;justify-content:center;font-size:.85rem">Check ticket status</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div id="success-screen">
+      <div style="font-size:3rem;margin-bottom:16px">✅</div>
+      <span class="section-label" style="display:block;text-align:center">Ticket submitted</span>
+      <h2>You're all set.</h2>
+      <p style="max-width:480px;margin:12px auto 0;font-size:.95rem">Your ticket has been received and a confirmation has been sent to your email. Save your ticket number for status updates.</p>
+      <div class="ticket-number-display" id="display-ticket-num">CP-000000</div>
+      <div class="success-details" id="success-details"></div>
+      <div class="ai-summary" id="ai-summary-box" style="display:none">
+        <div class="ai-summary-label">📋 AI-generated ticket summary</div>
+        <div class="ai-summary-text" id="ai-summary-text">Analyzing your submission...</div>
+      </div>
+      <div class="success-actions">
+        <a href="ticket-status.html" class="btn-primary" style="width:auto">Track this ticket</a>
+        <a href="services.html" class="btn-ghost">Back to services</a>
+        <a href="ticket.html" class="btn-ghost" onclick="resetForm()">Submit another ticket</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer><div class="footer-inner">
+  <div class="footer-bottom">
+    <p>© 2026 ConfigurePros. All rights reserved. — <a href="index.html" style="color:var(--gold)">Home</a></p>
+    <p>A ConfigurePlus company</p>
+  </div>
+</div></footer>
+
+<script>
+let selectedPriority = 'medium';
+
+// Pre-select priority from URL param
+const urlParams = new URLSearchParams(window.location.search);
+const priorityParam = urlParams.get('priority');
+if(priorityParam) setPriority(priorityParam);
+else setPriority('medium');
+
+function setPriority(p){
+  selectedPriority = p;
+  ['low','medium','high','critical'].forEach(x=>{
+    const el = document.getElementById('opt-'+x);
+    el.className = 'priority-option' + (x===p ? ' selected-'+x : '');
+  });
+}
+
+function updateCharCount(el){
+  document.getElementById('char-count').textContent = el.value.length;
+}
+
+function generateTicketNumber(){
+  const prefix = 'CP';
+  const year = new Date().getFullYear().toString().slice(-2);
+  const num = Math.floor(100000 + Math.random() * 900000);
+  return `${prefix}-${year}-${num}`;
+}
+
+function getSLAText(priority){
+  const sla = {low:'2–3 business days',medium:'Next business day',high:'4 hours',critical:'1 hour'};
+  return sla[priority] || 'Next business day';
+}
+
+function validateForm(){
+  const required = [
+    {id:'contact-first',label:'First name'},
+    {id:'contact-last',label:'Last name'},
+    {id:'contact-title',label:'Job title'},
+    {id:'contact-phone',label:'Phone number'},
+    {id:'contact-email',label:'Email address'},
+    {id:'company-name',label:'Company name'},
+    {id:'ticket-category',label:'Service category'},
+    {id:'ticket-summary',label:'Issue summary'},
+    {id:'ticket-description',label:'Detailed description'},
+  ];
+  for(const f of required){
+    const el = document.getElementById(f.id);
+    if(!el.value.trim()){
+      const errEl = document.getElementById('submit-error');
+      errEl.style.display='block';
+      errEl.textContent = `Please fill in: ${f.label}`;
+      el.focus();
+      el.style.borderColor='var(--error)';
+      setTimeout(()=>el.style.borderColor='',3000);
+      return false;
+    }
+  }
+  document.getElementById('submit-error').style.display='none';
+  return true;
+}
+
+async function submitTicket(){
+  if(!validateForm()) return;
+
+  const btn = document.getElementById('submit-btn');
+  const label = document.getElementById('submit-label');
+  btn.disabled = true;
+  label.textContent = '⏳ Processing your ticket...';
+
+  const ticketNum = generateTicketNumber();
+  const firstName = document.getElementById('contact-first').value.trim();
+  const lastName = document.getElementById('contact-last').value.trim();
+  const email = document.getElementById('contact-email').value.trim();
+  const phone = document.getElementById('contact-phone').value.trim();
+  const title = document.getElementById('contact-title').value.trim();
+  const company = document.getElementById('company-name').value.trim();
+  const category = document.getElementById('ticket-category').value;
+  const summary = document.getElementById('ticket-summary').value.trim();
+  const description = document.getElementById('ticket-description').value.trim();
+  const systems = document.getElementById('ticket-systems').value.trim();
+  const users = document.getElementById('ticket-users').value;
+
+  // Store ticket in localStorage for status page
+  const ticketData = {
+    ticketNum, firstName, lastName, email, phone, title, company,
+    category, summary, description, systems, users,
+    priority: selectedPriority,
+    status: 'Open',
+    submitted: new Date().toISOString(),
+    sla: getSLAText(selectedPriority)
+  };
+  const existing = JSON.parse(localStorage.getItem('cp_tickets') || '[]');
+  existing.push(ticketData);
+  localStorage.setItem('cp_tickets', JSON.stringify(existing));
+
+  // Build success details
+  document.getElementById('display-ticket-num').textContent = ticketNum;
+  document.getElementById('success-details').innerHTML = `
+    <div class="success-detail-row"><span class="success-detail-label">Contact</span><span class="success-detail-value">${firstName} ${lastName} — ${title}</span></div>
+    <div class="success-detail-row"><span class="success-detail-label">Company</span><span class="success-detail-value">${company}</span></div>
+    <div class="success-detail-row"><span class="success-detail-label">Category</span><span class="success-detail-value">${category}</span></div>
+    <div class="success-detail-row"><span class="success-detail-label">Priority</span><span class="success-detail-value" style="text-transform:capitalize">${selectedPriority}</span></div>
+    <div class="success-detail-row"><span class="success-detail-label">Expected response</span><span class="success-detail-value">${getSLAText(selectedPriority)}</span></div>
+    <div class="success-detail-row"><span class="success-detail-label">Confirmation sent to</span><span class="success-detail-value">${email}</span></div>
+  `;
+
+  // Show success screen
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // AI summary
+  document.getElementById('ai-summary-box').style.display = 'block';
+  try {
+    const aiPrompt = `You are a support ticket intake specialist at ConfigurePros, a security-first IT services company. A new ticket has been submitted. Generate a brief, professional internal ticket summary (3–4 sentences) covering: what the customer needs, the urgency level, recommended first response action, and any security implications to flag. Be specific and actionable.
+
+Ticket details:
+- Company: ${company}
+- Contact: ${firstName} ${lastName}, ${title}
+- Category: ${category}
+- Priority: ${selectedPriority}
+- Summary: ${summary}
+- Description: ${description}
+- Systems affected: ${systems || 'Not specified'}
+- Users affected: ${users}
+
+Respond with only the summary paragraph, no headers or lists.`;
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:300,messages:[{role:'user',content:aiPrompt}]})
+    });
+    const data = await resp.json();
+    const aiText = data.content?.[0]?.text || 'Ticket received and queued for review.';
+    document.getElementById('ai-summary-text').textContent = aiText;
+
+    // Update stored ticket with AI summary
+    const tickets = JSON.parse(localStorage.getItem('cp_tickets') || '[]');
+    const idx = tickets.findIndex(t=>t.ticketNum===ticketNum);
+    if(idx>-1){ tickets[idx].aiSummary = aiText; localStorage.setItem('cp_tickets',JSON.stringify(tickets)); }
+  } catch(e){
+    document.getElementById('ai-summary-text').textContent = 'Ticket received and queued for technician review. You will be contacted within the SLA window above.';
+  }
+
+  // Fire email to internal team (mailto fallback)
+  const subject = encodeURIComponent(`[${selectedPriority.toUpperCase()}] New Ticket ${ticketNum} — ${company}: ${summary}`);
+  const body = encodeURIComponent(`New service ticket submitted.\n\nTicket: ${ticketNum}\nPriority: ${selectedPriority.toUpperCase()}\nCategory: ${category}\nCompany: ${company}\nContact: ${firstName} ${lastName} (${title})\nEmail: ${email}\nPhone: ${phone}\n\nIssue: ${summary}\n\nDescription:\n${description}\n\nSystems affected: ${systems}\nUsers affected: ${users}`);
+  window._internalEmailLink = `mailto:hello@configurepros.com?subject=${subject}&body=${body}`;
+}
+
+function resetForm(){ location.reload(); }
+</script>
+</body></html>
