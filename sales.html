@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="The full case for cyber insurance compliance readiness — why good companies get denied and how ConfigurePros fixes it fast.">
 <title>Why ConfigurePros — The Full Case for Compliance Readiness</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -101,10 +102,25 @@ footer{background:var(--navy);padding:56px 0 24px;border-top:1px solid var(--bor
 .footer-bottom p{font-size:.8rem;color:var(--text-muted)}
 @media(max-width:900px){.nav-links{display:none}.comparison-row{grid-template-columns:1fr}.pricing-summary{grid-template-columns:1fr}.hero-stats-row{gap:32px}.footer-top{grid-template-columns:1fr 1fr;gap:32px}}
 @media(max-width:600px){.section{padding:64px 0}.footer-top{grid-template-columns:1fr}.sticky-cta{display:none}}
+
+/* ===== ADA / WCAG 2.1 AA COMPLIANCE STYLES ===== */
+/* Skip navigation */
+.skip-nav{position:absolute;top:-100px;left:16px;background:var(--gold);color:var(--navy);padding:8px 16px;border-radius:4px;font-weight:600;text-decoration:none;z-index:9999;transition:top .2s}
+.skip-nav:focus{top:8px}
+/* Focus indicators — visible on all interactive elements */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+/* High-contrast text minimums */
+.text-muted,.muted{color:#8899AA} /* bumped from #64748B for 4.5:1 ratio on navy */
+/* Reduce motion for users who prefer it */
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+/* Minimum touch target size 44x44px */
+.btn-nav,.btn-primary,.btn-ghost,.btn-outline-gold,.btn-urgent{min-height:44px}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center}
+
 </style></head><body>
-<nav><div class="nav-inner">
-  <a href="index.html" class="logo"><div class="logo-mark">CP</div>ConfigurePros</a>
-  <div class="nav-links">
+<nav aria-label="Main navigation"><div class="nav-inner">
+  <a href="index.html" class="logo" aria-label="ConfigurePros home"><div class="logo-mark" aria-hidden="true">CP</div>ConfigurePros</a>
+  <div class="nav-links" role="list">
     <a href="about.html">About</a><a href="services.html">Services</a><a href="process.html">How It Works</a>
     <a href="pricing.html">Pricing</a><a href="case-studies.html">Case Studies</a>
     <a href="blog/index.html">Blog</a><a href="contact.html">Contact</a>
@@ -353,12 +369,12 @@ footer{background:var(--navy);padding:56px 0 24px;border-top:1px solid var(--bor
 
 <footer><div class="footer-inner">
   <div class="footer-top">
-    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:1.1rem"><div class="logo-mark">CP</div>ConfigurePros</a><p>Cyber insurance compliance readiness for businesses that can't afford to be denied.</p></div>
+    <div class="footer-brand"><a href="index.html" class="logo" aria-label="ConfigurePros home" style="font-size:1.1rem"><div class="logo-mark">CP</div>ConfigurePros</a><p>Cyber insurance compliance readiness for businesses that can't afford to be denied.</p></div>
     <div class="footer-col"><h4>Services</h4><a href="services.html">Vulnerability Scanning</a><a href="services.html">Guided Remediation</a><a href="services.html">Compliance Docs</a><a href="services.html">IR Planning</a></div>
     <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="process.html">How It Works</a><a href="case-studies.html">Case Studies</a><a href="blog/index.html">Blog</a></div>
-    <div class="footer-col"><h4>Get Started</h4><a href="pricing.html">Pricing</a><a href="sales.html">Why ConfigurePros</a><a href="contact.html">Contact</a><a href="mailto:hello@configurepros.com">hello@configurepros.com</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="ticket.html">Submit a Ticket</a><a href="ticket-status.html">Track a Ticket</a><a href="ticket.html?priority=critical">Emergency Support</a><a href="contact.html">Contact Us</a><a href="mailto:hello@configurepros.com">hello@configurepros.com</a></div>
   </div>
-  <div class="footer-bottom"><p>© 2026 ConfigurePros. All rights reserved.</p><p>A ConfigurePlus company</p></div>
+  <div class="footer-bottom"><p>© 2026 ConfigurePros. All rights reserved. — <a href="privacy.html" style="color:var(--gold)">Privacy Policy</a> · <a href="toc.html" style="color:var(--gold)">Site Map</a></p><p>A ConfigurePlus company</p></div>
 </div></footer>
 <script>const obs=new IntersectionObserver(e=>e.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:.1});document.querySelectorAll('.fade-up').forEach(e=>obs.observe(e));</script>
 </body></html>
